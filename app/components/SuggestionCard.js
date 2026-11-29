@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 
+/**
+ * @param {{ item: object, index: number }} props
+ * @returns {JSX.Element}
+ */
 export default function SuggestionCard({ item, index }) {
   const [expanded, setExpanded] = useState(false);
 
@@ -11,7 +15,7 @@ export default function SuggestionCard({ item, index }) {
       style={{ "--stagger": String(index) }}
       data-expanded={String(expanded)}
     >
-      <h3>{item.title}</h3>
+      <h4>{item.title}</h4>
       <p className="advice-action">{item.action}</p>
 
       {(item.health_level || item.emissions_level) && (

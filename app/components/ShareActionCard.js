@@ -1,6 +1,8 @@
+/** Shareable WhatsApp-ready smog action card and downloadable SVG poster. */
 "use client";
 
 import { useState } from "react";
+import { REVOKE_URL_DELAY_MS } from "../../lib/config/constants.mjs";
 
 function escapeXml(value) {
   return String(value || "")
@@ -11,6 +13,11 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
+/**
+ * Build a WhatsApp-ready community smog summary string.
+ * @param {object} airQuality
+ * @returns {string}
+ */
 export function buildShareMessage(airQuality) {
   const location = airQuality.country
     ? `${airQuality.location_name}, ${airQuality.country}`
@@ -24,6 +31,11 @@ export function buildShareMessage(airQuality) {
   ].join("\n");
 }
 
+/**
+ * Build a printable high-contrast SVG community smog poster.
+ * @param {object} airQuality
+ * @returns {string}
+ */
 export function buildPosterSvg(airQuality) {
   const location = escapeXml(
     airQuality.country
@@ -52,6 +64,10 @@ export function buildPosterSvg(airQuality) {
   ].join("");
 }
 
+/**
+ * @param {{ airQuality: object }} props
+ * @returns {JSX.Element}
+ */
 export default function ShareActionCard({ airQuality }) {
   const [statusText, setStatusText] = useState("");
 
@@ -91,7 +107,7 @@ export default function ShareActionCard({ airQuality }) {
     document.body.appendChild(link);
     link.click();
     link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    window.setTimeout(() => URL.revokeObjectURL(url), REVOKE_URL_DELAY_MS);
     setStatusText("Downloaded printable community smog poster (SVG).");
   };
 

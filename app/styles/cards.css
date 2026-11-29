@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Advice Sections, Grounded Badges, Suggestion Cards & Skeletons
+   ========================================================================== */
+.error-banner {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: rgba(153, 27, 27, 0.92);
+  border-color: #fca5a5;
+  color: #ffffff;
+}
+
+.error-banner p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.share-bar {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.share-status {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.skeleton-grid {
+  margin-top: 1.6rem;
+}
+
+.loading-status-line {
+  text-align: center;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+}
+
+.skeleton-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.skeleton-card {
+  height: 185px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.22), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.4s infinite;
+}
+
+.advice-sections {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.section-heading {
+  margin: 0 0 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.section-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--aqi-accent-ink);
+  flex-shrink: 0;
+}
+
+.icon-pulse {
+  animation: icon-pulse 3.4s ease-in-out infinite;
+}
+.icon-float {
+  animation: icon-float 4s ease-in-out infinite;
+}
+.icon-sway {
+  animation: icon-sway 4.4s ease-in-out infinite;
+}
+
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.advice-card {
+  padding: 1.05rem 1.15rem;
+  background: var(--surface-glass-strong);
+  border-left: 4px solid var(--aqi-accent);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: card-rise 0.45s ease forwards;
+  animation-delay: calc(var(--stagger, 0) * 80ms);
+  transition: border-color 0.2s ease;
+}
+
+.advice-card h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.advice-action {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.impact-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.impact-pill {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+}
+
+.impact-high {
+  border-color: #0d9488;
+}
+.impact-medium {
+  border-color: #ca8a04;
+}
+
+.impact-summary-line {
+  margin: 0 0 0.65rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.impact-toggle {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: left;
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.impact-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.impact-body-inner {
+  overflow: hidden;
+}
+
+.impact-text {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  padding: 0.58rem 0.75rem;
+  border-left: 3px solid var(--aqi-accent);
+  background: var(--surface-pill);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.advice-card[data-expanded="true"] .impact-body {
+  grid-template-rows: 1fr;
+}

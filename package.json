@@ -8,8 +8,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint app lib tests --ext .js,.mjs",
+    "format": "prettier --write \"app/**/*.{js,css}\" \"lib/**/*.mjs\" \"tests/**/*.mjs\" middleware.js next.config.mjs",
+    "format:check": "prettier --check \"app/**/*.{js,css}\" \"lib/**/*.mjs\" \"tests/**/*.mjs\" middleware.js next.config.mjs",
     "test": "node --import ./tests/jsxLoader.mjs --test tests/*.test.mjs",
-    "test:coverage": "node --experimental-test-coverage --import ./tests/jsxLoader.mjs --test tests/*.test.mjs"
+    "test:coverage": "node --experimental-test-coverage --import ./tests/jsxLoader.mjs --test tests/*.test.mjs",
+    "check": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
@@ -20,8 +23,12 @@
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
+    "axe-core": "^4.14.1",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.0",
-    "jsdom": "^31.0.1"
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1"
   }
 }

@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 
 const PARTICLE_INDICES = Array.from({ length: 8 }, (_, i) => i);
 
+/**
+ * @param {{ lowBandwidth?: boolean }} props
+ * @returns {JSX.Element}
+ */
 export default function AtmosphereBackground({ lowBandwidth = false }) {
   const [tabHidden, setTabHidden] = useState(false);
 
@@ -18,10 +22,7 @@ export default function AtmosphereBackground({ lowBandwidth = false }) {
   }
 
   return (
-    <div
-      className={`atmosphere ${tabHidden ? "is-paused" : ""}`}
-      aria-hidden="true"
-    >
+    <div className={`atmosphere ${tabHidden ? "is-paused" : ""}`} aria-hidden="true">
       <div className="blob blob-1" />
       <div className="blob blob-2" />
       <div className="blob blob-3" />

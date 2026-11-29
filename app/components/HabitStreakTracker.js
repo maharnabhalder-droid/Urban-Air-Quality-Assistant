@@ -5,16 +5,40 @@ import { useEffect, useState } from "react";
 const STORAGE_KEY = "urban-air-habit-streak-v1";
 
 const DAILY_HABITS = [
-  { id: "no_idling", label: "Avoided vehicle idling / used transit or carpool", kind: "transport", co2Grams: 110 },
-  { id: "no_burning", label: "Kept neighborhood free of leaf or trash burning", kind: "home", co2Grams: 0 },
-  { id: "wet_mop", label: "Wet-mopped floors & ventilated kitchen while cooking", kind: "home", co2Grams: 0 },
-  { id: "clean_room", label: "Sealed drafts or ran clean-air room during peak smog", kind: "home", co2Grams: 0 },
+  {
+    id: "no_idling",
+    label: "Avoided vehicle idling / used transit or carpool",
+    kind: "transport",
+    co2Grams: 110,
+  },
+  {
+    id: "no_burning",
+    label: "Kept neighborhood free of leaf or trash burning",
+    kind: "home",
+    co2Grams: 0,
+  },
+  {
+    id: "wet_mop",
+    label: "Wet-mopped floors & ventilated kitchen while cooking",
+    kind: "home",
+    co2Grams: 0,
+  },
+  {
+    id: "clean_room",
+    label: "Sealed drafts or ran clean-air room during peak smog",
+    kind: "home",
+    co2Grams: 0,
+  },
 ];
 
 function getTodayKey() {
   return new Date().toLocaleDateString("en-CA");
 }
 
+/**
+ * Client-side 7-day winter smog habit checklist persisted in localStorage.
+ * @returns {JSX.Element}
+ */
 export default function HabitStreakTracker() {
   const [historyMap, setHistoryMap] = useState({});
   const today = getTodayKey();
@@ -24,7 +48,7 @@ export default function HabitStreakTracker() {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === "object") setHistoryMap(parsed);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) setHistoryMap(parsed);
       }
     } catch {
       // Ignore storage errors in restricted browsers.

@@ -1,99 +1,25 @@
+/** Presentational combobox input and listbox dropdown for global City, State autocomplete. */
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { CITY_MAX_LENGTH } from "../../lib/config/constants.mjs";
+import { useCityAutocomplete } from "../hooks/useCityAutocomplete";
 
-const DEBOUNCE_DELAY_MS = 250;
+/**
+ * @param {{ value: string, onChange: (val: string) => void, onSelectSuggestion: (item: object) => void, inputRef: any, describedBy?: string, hasError?: boolean }} props
+ * @returns {JSX.Element}
+ */
+export default function CityAutocomplete({
+  value,
+  onChange,
+  onSelectSuggestion,
+  inputRef,
+  describedBy,
+  hasError = false,
+}) {
+  const { wrapRef, suggestions, isOpen, activeIndex, resultCountText, choose, handleKeyDown } =
+    useCityAutocomplete(value, onSelectSuggestion);
 
-export default function CityAutocomplete({ value, onChange, onSelectSuggestion, inputRef }) {
-  const [suggestions, setSuggestions] = useState([]);
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const [resultCountText, setResultCountText] = useState("");
-  const wrapRef = useRef(null);
-  const skipNextFetchRef = useRef(false);
-
-  useEffect(() => {
-    const handleOutsideClick = (event) => {
-      if (wrapRef.current && !wrapRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
-
-  useEffect(() => {
-    if (skipNextFetchRef.current) {
-      skipNextFetchRef.current = false;
-      return undefined;
-    }
-    const query = value.trim();
-    if (query.length < 2) {
-      setSuggestions([]);
-      setIsOpen(false);
-      setResultCountText("");
-      return undefined;
-    }
-
-    const controller = new AbortController();
-    const timerId = window.setTimeout(async () => {
-      try {
-        const res = await fetch(`/api/cities?q=${encodeURIComponent(query)}`, {
-          signal: controller.signal,
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : [];
-        setSuggestions(list);
-        setActiveIndex(-1);
-        setIsOpen(list.length > 0);
-        setResultCountText(
-          list.length > 0
-            ? `${list.length} matching ${list.length === 1 ? "city" : "cities"} available.`
-            : "No matching cities found.",
-        );
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setSuggestions([]);
-          setIsOpen(false);
-          setResultCountText("");
-        }
-      }
-    }, DEBOUNCE_DELAY_MS);
-
-    return () => {
-      window.clearTimeout(timerId);
-      controller.abort();
-    };
-  }, [value]);
-
-  const choose = (item) => {
-    skipNextFetchRef.current = true;
-    setIsOpen(false);
-    setSuggestions([]);
-    setResultCountText(`Selected ${item.label}.`);
-    onSelectSuggestion(item);
-  };
-
-  const handleKeyDown = (event) => {
-    if (!isOpen || suggestions.length === 0) return;
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % suggestions.length);
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActiveIndex((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
-    } else if (event.key === "Enter" && activeIndex >= 0) {
-      event.preventDefault();
-      choose(suggestions[activeIndex]);
-    } else if (event.key === "Escape") {
-      setIsOpen(false);
-      setActiveIndex(-1);
-    }
-  };
-
-  const activeDescendantId =
-    isOpen && activeIndex >= 0 ? `city-option-${activeIndex}` : undefined;
+  const activeDescendantId = isOpen && activeIndex >= 0 ? `city-option-${activeIndex}` : undefined;
 
   return (
     <div className="autocomplete-wrap" ref={wrapRef}>
@@ -102,13 +28,15 @@ export default function CityAutocomplete({ value, onChange, onSelectSuggestion, 
         id="city-input"
         name="city"
         type="text"
-        maxLength={80}
+        maxLength={CITY_MAX_LENGTH}
         autoComplete="off"
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={String(isOpen)}
-        aria-controls="city-listbox"
+        aria-controls={isOpen && suggestions.length > 0 ? "city-listbox" : undefined}
         aria-activedescendant={activeDescendantId}
+        aria-describedby={describedBy}
+        aria-invalid={hasError ? "true" : undefined}
         placeholder="e.g. Mumbai, Delhi, London"
         value={value}
         onChange={(e) => onChange(e.target.value)}

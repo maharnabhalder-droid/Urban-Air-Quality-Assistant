@@ -1,0 +1,157 @@
+/* ==========================================================================
+   What-If Simulator, Habit Streak Tracker & Follow-Up Chat Panels
+   ========================================================================== */
+.simulator-panel,
+.streak-panel,
+.followup-panel {
+  margin-top: 1.5rem;
+  padding: 1.35rem;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.panel-subtitle {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.simulator-layout,
+.streak-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.simulator-toggles {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sim-toggle-row {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.75rem;
+  background: var(--surface-pill);
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.sim-toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--aqi-accent);
+}
+
+.sim-recommended-tag {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--aqi-accent-ink);
+  font-size: 0.875rem;
+}
+
+.sim-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.sim-bar-fill {
+  height: 100%;
+  background: var(--aqi-accent);
+  transition: width 0.35s ease;
+}
+
+[data-theme="light"] .sim-bar-fill {
+  background: var(--aqi-accent-ink);
+}
+
+.sim-delta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.sim-delta-table th,
+.sim-delta-table td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border-glass);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-delta-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.room-cadr-box {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.8rem;
+  background: var(--surface-pill);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.room-cadr-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+input[type="range"] {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.chat-bubble {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.8rem;
+  font-size: 0.92rem;
+}
+
+.chat-user {
+  background: var(--surface-pill);
+}
+
+.chat-assistant {
+  background: var(--surface-glass-strong);
+  border-left: 3px solid var(--aqi-accent);
+}
+
+.chat-error {
+  margin: 0 0 0.75rem;
+  color: #b91c1c;
+  background: rgba(254, 202, 202, 0.9);
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}

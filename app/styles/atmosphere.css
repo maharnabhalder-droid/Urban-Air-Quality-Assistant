@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Living Atmosphere Background & Floating Particles (GPU-optimized)
+   ========================================================================== */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(145deg, var(--atmo-a), var(--atmo-b) 52%, var(--atmo-c));
+  transition: background 1.1s ease;
+}
+
+[data-theme="light"] .atmosphere {
+  background: linear-gradient(145deg, #e2e8f0, #f1f5f9 55%, #e0f2fe);
+}
+
+[data-theme="light"] .haze-veil {
+  background: radial-gradient(circle at 50% 25%, transparent 25%, rgba(148, 163, 184, 0.32) 100%);
+}
+
+[data-theme="light"] .blob {
+  opacity: 0.28;
+}
+
+.atmosphere.is-paused *,
+.atmosphere.is-paused .blob,
+.atmosphere.is-paused .particle {
+  animation-play-state: paused;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+  will-change: transform;
+  animation: drift var(--blob-duration) ease-in-out infinite alternate;
+  transition: background-color 1.1s ease;
+}
+
+.blob-1 {
+  width: 52vw;
+  height: 52vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -12%;
+  left: -10%;
+  background: var(--aqi-accent);
+}
+
+.blob-2 {
+  width: 46vw;
+  height: 46vw;
+  max-width: 500px;
+  max-height: 500px;
+  bottom: -14%;
+  right: -8%;
+  background: var(--atmo-a);
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 38vw;
+  height: 38vw;
+  max-width: 420px;
+  max-height: 420px;
+  top: 38%;
+  left: 42%;
+  background: var(--atmo-b);
+  animation-delay: -11s;
+}
+
+.haze-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, transparent 15%, rgba(15, 10, 12, 0.72) 100%);
+  opacity: var(--haze-opacity);
+  transition: opacity 1s ease;
+}
+
+.particles-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 245, 225, 0.75);
+  opacity: var(--particle-opacity);
+  will-change: transform;
+  animation: float-speck 14s linear infinite;
+}
+
+.particle:nth-child(1) {
+  left: 8%;
+  top: 82%;
+  animation-duration: 13s;
+}
+.particle:nth-child(2) {
+  left: 20%;
+  top: 45%;
+  animation-duration: 17s;
+  animation-delay: -3s;
+}
+.particle:nth-child(3) {
+  left: 32%;
+  top: 68%;
+  animation-duration: 11s;
+  animation-delay: -5s;
+}
+.particle:nth-child(4) {
+  left: 46%;
+  top: 24%;
+  animation-duration: 15s;
+  animation-delay: -2s;
+}
+.particle:nth-child(5) {
+  left: 58%;
+  top: 86%;
+  animation-duration: 12s;
+  animation-delay: -7s;
+}
+.particle:nth-child(6) {
+  left: 72%;
+  top: 38%;
+  animation-duration: 18s;
+  animation-delay: -4s;
+}
+.particle:nth-child(7) {
+  left: 84%;
+  top: 72%;
+  animation-duration: 14s;
+  animation-delay: -9s;
+}
+.particle:nth-child(8) {
+  left: 92%;
+  top: 22%;
+  animation-duration: 16s;
+  animation-delay: -1s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+  }
+}
+
+@keyframes float-speck {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -45px, 0);
+  }
+  100% {
+    transform: translate3d(-10px, -90px, 0);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes icon-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes icon-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

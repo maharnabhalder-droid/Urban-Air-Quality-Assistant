@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Breathing AQI Telemetry Gauge, Precision Ticks & Smog Windows
+   ========================================================================== */
+.gauge-panel {
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.telemetry-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+}
+
+.telemetry-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--aqi-accent);
+  animation: icon-pulse 2s ease-in-out infinite;
+}
+
+.breathing-gauge {
+  position: relative;
+  width: 212px;
+  height: 212px;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  animation: breathe var(--breath-duration) ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(var(--breath-scale));
+  }
+}
+
+.gauge-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gauge-ticks {
+  fill: none;
+  stroke: var(--border-glass);
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+}
+
+.gauge-track {
+  fill: none;
+  stroke: var(--surface-pill);
+  stroke-width: 12;
+}
+
+.gauge-progress {
+  fill: none;
+  stroke: var(--aqi-accent);
+  stroke-width: 12;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--aqi-accent));
+  transition:
+    stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.6s ease;
+}
+
+[data-theme="light"] .gauge-progress {
+  stroke: var(--aqi-accent-ink);
+  filter: none;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.gauge-kicker {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.gauge-value {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-category {
+  margin-top: 0.25rem;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background: var(--surface-glass-strong);
+  border: 2px solid var(--aqi-accent);
+  color: var(--text-primary);
+}
+
+.air-location {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.degraded-badge {
+  margin: 0.35rem auto 0;
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: rgba(234, 179, 8, 0.22);
+  border: 1px solid #ca8a04;
+  color: var(--text-primary);
+}
+
+.pollutant-stats {
+  margin: 0.65rem 0 0;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.pollutant-pill {
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+}
+
+.pollutant-stats dt {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pollutant-stats dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.window-summary {
+  margin-top: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.window-cell {
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.65rem;
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+}
+
+.window-cell strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+.window-stagnant {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  color: var(--text-primary);
+}

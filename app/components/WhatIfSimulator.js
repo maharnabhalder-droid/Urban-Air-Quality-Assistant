@@ -1,7 +1,15 @@
+/** Interactive What-If PM2.5 exposure simulator and Room CADR calculator. */
 "use client";
 
 import { useState } from "react";
-import { IMPACT_FACTORS, simulateExposureDelta } from "../../lib/impactFactors.mjs";
+import {
+  CADR_CFM_PER_SQFT,
+  DEFAULT_ROOM_SQFT,
+  MAX_ROOM_SQFT,
+  MIN_ROOM_SQFT,
+  ROOM_SQFT_STEP,
+} from "../../lib/config/constants.mjs";
+import { IMPACT_FACTORS, simulateExposureDelta } from "../../lib/services/impactService.mjs";
 
 function getRecommendedIds(profile) {
   const ids = new Set(["shift_window"]);
@@ -16,10 +24,14 @@ function getRecommendedIds(profile) {
   return ids;
 }
 
+/**
+ * @param {{ baselinePm25: number, profile: object }} props
+ * @returns {JSX.Element}
+ */
 export default function WhatIfSimulator({ baselinePm25, profile }) {
   const recommended = getRecommendedIds(profile);
   const [selectedIds, setSelectedIds] = useState(() => Array.from(recommended));
-  const [roomSqFt, setRoomSqFt] = useState(150);
+  const [roomSqFt, setRoomSqFt] = useState(DEFAULT_ROOM_SQFT);
 
   const toggleFactor = (id) => {
     setSelectedIds((prev) =>
@@ -29,7 +41,7 @@ export default function WhatIfSimulator({ baselinePm25, profile }) {
 
   const sim = simulateExposureDelta(baselinePm25, selectedIds);
   const barWidthPct = Math.max(8, 100 - sim.reductionPct);
-  const targetCadrCfm = Math.round(roomSqFt * 0.65);
+  const targetCadrCfm = Math.round(roomSqFt * CADR_CFM_PER_SQFT);
 
   return (
     <section className="glass-panel simulator-panel" aria-labelledby="simulator-heading">
@@ -45,23 +57,21 @@ export default function WhatIfSimulator({ baselinePm25, profile }) {
       <div className="simulator-layout">
         <fieldset className="simulator-toggles">
           <legend className="sr-only">Select smog reduction actions</legend>
-          {IMPACT_FACTORS.map((factor) => {
-            const checked = selectedIds.includes(factor.id);
-            const isRecommended = recommended.has(factor.id);
-            return (
-              <label key={factor.id} className="sim-toggle-row">
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => toggleFactor(factor.id)}
-                />
-                <span>
-                  {factor.label}
-                  {isRecommended && <em className="sim-recommended-tag"> · Match for profile</em>}
-                </span>
-              </label>
-            );
-          })}
+          {IMPACT_FACTORS.map((factor) => (
+            <label key={factor.id} className="sim-toggle-row">
+              <input
+                type="checkbox"
+                checked={selectedIds.includes(factor.id)}
+                onChange={() => toggleFactor(factor.id)}
+              />
+              <span>
+                {factor.label}
+                {recommended.has(factor.id) && (
+                  <em className="sim-recommended-tag"> · Match for profile</em>
+                )}
+              </span>
+            </label>
+          ))}
         </fieldset>
 
         <div className="simulator-results">
@@ -107,9 +117,9 @@ export default function WhatIfSimulator({ baselinePm25, profile }) {
             <input
               id="room-size-slider"
               type="range"
-              min={80}
-              max={400}
-              step={10}
+              min={MIN_ROOM_SQFT}
+              max={MAX_ROOM_SQFT}
+              step={ROOM_SQFT_STEP}
               value={roomSqFt}
               aria-valuetext={`${roomSqFt} square feet, target ${targetCadrCfm} CFM`}
               onChange={(e) => setRoomSqFt(Number(e.target.value))}

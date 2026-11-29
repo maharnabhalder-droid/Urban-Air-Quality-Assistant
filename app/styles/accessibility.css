@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Accessibility: Focus Rings, Skip Link, Live Region, Motion & Contrast
+   ========================================================================== */
+.sr-only,
+.live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  background: #fde047;
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.is-low-bandwidth *,
+.is-low-bandwidth *::before,
+.is-low-bandwidth *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .advice-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-panel {
+    background: rgba(9, 14, 28, 0.94);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  input[type="text"],
+  select,
+  .impact-toggle,
+  .btn-secondary {
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  [data-theme="light"] .glass-panel {
+    background: #ffffff;
+    border-color: #0f172a;
+  }
+
+  [data-theme="light"] input[type="text"],
+  [data-theme="light"] select,
+  [data-theme="light"] .impact-toggle,
+  [data-theme="light"] .btn-secondary {
+    border-color: #0f172a;
+  }
+}

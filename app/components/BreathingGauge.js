@@ -1,41 +1,20 @@
+/** Breathing circular AQI telemetry gauge with precision ticks, status pill, and smog windows. */
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  ALERT_AQI_THRESHOLD,
+  GAUGE_CIRCUMFERENCE,
+  GAUGE_RADIUS,
+  MAX_GAUGE_AQI,
+} from "../../lib/config/constants.mjs";
+import { useAnimatedNumber } from "../hooks/useAnimatedNumber";
 
-const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 76;
-const MAX_GAUGE_AQI = 350;
-
-export default function BreathingGauge({ airQuality, degraded = false }) {
-  const [displayAqi, setDisplayAqi] = useState(null);
-
-  useEffect(() => {
-    if (!airQuality) {
-      setDisplayAqi(null);
-      return undefined;
-    }
-    const target = Math.max(0, Math.round(airQuality.aqi));
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setDisplayAqi(target);
-      return undefined;
-    }
-
-    let rafId = 0;
-    const durationMs = 750;
-    const startTime = performance.now();
-    const tick = (now) => {
-      const progress = Math.min(1, (now - startTime) / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayAqi(Math.round(target * eased));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [airQuality]);
+/**
+ * @param {{ airQuality: object | null, degraded?: boolean, lowBandwidth?: boolean }} props
+ * @returns {JSX.Element}
+ */
+export default function BreathingGauge({ airQuality, degraded = false, lowBandwidth = false }) {
+  const displayAqi = useAnimatedNumber(airQuality ? airQuality.aqi : null, lowBandwidth);
 
   const ratio = airQuality ? Math.min(1, Math.max(0, airQuality.aqi) / MAX_GAUGE_AQI) : 0;
   const dashOffset = GAUGE_CIRCUMFERENCE * (1 - ratio);
@@ -45,31 +24,46 @@ export default function BreathingGauge({ airQuality, degraded = false }) {
       : airQuality.location_name
     : "No location selected yet";
 
+  const statusPillText = airQuality
+    ? airQuality.aqi > ALERT_AQI_THRESHOLD
+      ? `Alert · ${airQuality.category}`
+      : `Live Telemetry · ${airQuality.category}`
+    : "Live Telemetry · Standby";
+
   const gaugeAriaLabel = airQuality
     ? `Air Quality Index ${airQuality.aqi}, category ${airQuality.category} for ${locationLabel}`
     : "Air Quality Index gauge waiting for city";
 
   return (
     <section className="glass-panel gauge-panel" aria-label="Live Air Quality Gauge">
+      <div className="telemetry-status-pill">
+        <span className="telemetry-dot" aria-hidden="true" />
+        <span>{statusPillText}</span>
+      </div>
+
       <div className="breathing-gauge">
         <svg className="gauge-ring" viewBox="0 0 180 180" role="img" aria-label={gaugeAriaLabel}>
-          <circle className="gauge-track" cx="90" cy="90" r="76" />
+          <circle className="gauge-ticks" cx="90" cy="90" r={GAUGE_RADIUS + 11} />
+          <circle className="gauge-track" cx="90" cy="90" r={GAUGE_RADIUS} />
           <circle
             className="gauge-progress"
             cx="90"
             cy="90"
-            r="76"
+            r={GAUGE_RADIUS}
+            strokeDasharray={GAUGE_CIRCUMFERENCE}
             style={{ strokeDashoffset: dashOffset }}
           />
         </svg>
-        <div className="gauge-center">
+        <div className="gauge-center" aria-hidden="true">
           <span className="gauge-kicker">US AQI</span>
           <span className="gauge-value">{displayAqi !== null ? displayAqi : "--"}</span>
           <span
             className="gauge-category"
             style={airQuality ? { borderColor: airQuality.color } : undefined}
           >
-            {airQuality ? `${airQuality.symbol || ""} ${airQuality.category}`.trim() : "Waiting for city"}
+            {airQuality
+              ? `${airQuality.symbol || ""} ${airQuality.category}`.trim()
+              : "Waiting for city"}
           </span>
         </div>
       </div>
@@ -93,13 +87,17 @@ export default function BreathingGauge({ airQuality, degraded = false }) {
         </dl>
         {airQuality?.best_window && (
           <div className="window-summary">
-            <p className="window-line">
-              <strong>Best window:</strong> {airQuality.best_window}
-            </p>
-            <p className="window-line">
-              <strong>Peak smog:</strong> {airQuality.avoid_window}
-              {airQuality.stagnant_air ? " · Stagnant inversion air" : ""}
-            </p>
+            <div className="window-cell">
+              <strong>Best window</strong>
+              <span>{airQuality.best_window}</span>
+            </div>
+            <div className="window-cell">
+              <strong>Peak smog</strong>
+              <span>{airQuality.avoid_window}</span>
+            </div>
+            {airQuality.stagnant_air && (
+              <div className="window-cell window-stagnant">Stagnant inversion air</div>
+            )}
           </div>
         )}
       </div>

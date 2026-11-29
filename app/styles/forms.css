@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Form Controls, City Autocomplete & Buttons
+   ========================================================================== */
+.control-panel {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.location-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.autocomplete-wrap {
+  position: relative;
+  flex: 1;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.68rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-input);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:hover,
+select:hover {
+  border-color: var(--aqi-accent);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.9;
+}
+
+.city-dropdown {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border-radius: 0.9rem;
+  background: var(--surface-dropdown);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.city-option {
+  min-height: 44px;
+  padding: 0.58rem 0.78rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.city-option:hover,
+.city-option.is-active {
+  background: var(--surface-pill);
+}
+
+.city-option-country {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  border: none;
+  border-radius: 0.85rem;
+  padding: 0.75rem 1.2rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease,
+    background-color 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: var(--aqi-accent);
+  color: var(--btn-primary-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  background: var(--surface-pill);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  white-space: nowrap;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--aqi-accent);
+}

@@ -9,7 +9,6 @@ out/
 !.env.example
 
 # Tests & coverage (not needed to run the website)
-tests/
 coverage/
 
 # Agent / IDE / OS files (not needed to run the website)

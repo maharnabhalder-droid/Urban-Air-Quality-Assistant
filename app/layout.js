@@ -1,6 +1,13 @@
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { headers } from "next/headers";
-import "./globals.css";
+import "./styles/tokens.css";
+import "./styles/atmosphere.css";
+import "./styles/layout.css";
+import "./styles/forms.css";
+import "./styles/gauge.css";
+import "./styles/cards.css";
+import "./styles/panels.css";
+import "./styles/accessibility.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
