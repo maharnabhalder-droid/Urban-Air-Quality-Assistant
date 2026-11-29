@@ -2,21 +2,25 @@
 node_modules/
 .next/
 out/
+next-env.d.ts
+*.tsbuildinfo
+.eslintcache
 
 # Environment variables
 .env
 .env.*
 !.env.example
 
-# Tests & coverage (not needed to run the website)
+# Coverage reports
 coverage/
 
-# Agent / IDE / OS files (not needed to run the website)
+# Agent / IDE / OS files
 .agent/
 .agents/
+.vscode/
+.idea/
 skills-lock.json
 .vercel/
 *.log
-npm-debug.log*
 .DS_Store
 Thumbs.db
