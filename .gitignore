@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Tests & coverage (not needed to run the website)
+tests/
+coverage/
+
+# Agent / IDE / OS files (not needed to run the website)
+.agent/
+.agents/
+skills-lock.json
+.vercel/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
